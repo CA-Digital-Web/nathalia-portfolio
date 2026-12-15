@@ -8,6 +8,27 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f0e9;color:#392e28;font-family:"DM Sans",sans-serif}h1,h2{font-family:"Playfair Display",serif;font-weight:600;margin:0 0 12px}h1{font-size:clamp(2rem,4vw,3rem)}h2{font-size:1.55rem}em{color:#9b7862;font-weight:500}.eyebrow{font-size:.68rem;letter-spacing:.2em;font-weight:700;color:#9b7862}.muted{color:#84766d;line-height:1.65}.hidden{display:none!important}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#eee4d8,#faf7f2)}.login-card{width:min(100%,430px);padding:42px;background:#fffdfa;border:1px solid #e6dbcf;border-radius:20px;box-shadow:0 20px 60px #5b44351a}.login-card h1{font-size:3rem;margin:18px 0}.login-card form{display:grid;gap:16px;margin-top:28px}label{display:grid;gap:7px;font-size:.85rem;font-weight:600}input,textarea,select{width:100%;padding:12px 13px;border:1px solid #ded3c8;border-radius:9px;background:#fffdfa;color:#392e28;font:inherit}input:focus,textarea:focus,select:focus{outline:2px solid #c7a990;border-color:transparent}button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:12px 17px}.primary{background:#765743;color:white;font-weight:700}.primary:hover{background:#5d4332}.secondary{background:#eee4d9;color:#654a38;font-weight:700}.error{color:#a33;font-size:.85rem;min-height:1em}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:#3d3029;color:#f9f4ed;padding:30px 20px;display:flex;flex-direction:column;min-height:100vh}.sidebar .eyebrow{color:#c6a88f}.brand{padding:8px 12px 38px}.brand h2{font-size:1.8rem}.sidebar nav{display:grid;gap:7px}.nav-item,.logout{background:transparent;color:#e8ddd3;text-align:left;padding:12px;border-radius:8px}.nav-item:hover,.nav-item.active{background:#5a4538;color:white}.logout{margin-top:auto;border:1px solid #756154;text-align:center}.content{padding:38px clamp(20px,5vw,70px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e1d6ca;padding-bottom:22px;margin-bottom:28px}.topbar h1{font-size:2.3rem}.signed{font-size:.8rem;color:#6d8062;background:#e8eddf;padding:8px 12px;border-radius:30px}.welcome{padding:38px;background:#e9ded1;border-radius:18px;margin-bottom:22px}.welcome h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.15;margin:15px 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0 28px}.stat,.panel{background:#fffdfa;border:1px solid #e6dbcf;border-radius:14px;padding:22px}.stat span{display:block;color:#84766d;font-size:.85rem}.stat strong{display:block;font-family:"Playfair Display",serif;font-size:2rem;margin-top:9px}.panel{margin-bottom:20px}.panel h2{margin-bottom:20px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.full{grid-column:1/-1}.check{display:flex;align-items:center;gap:10px}.check input{width:auto}.item-list{display:grid;gap:10px}.item{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px;border:1px solid #eadfd5;border-radius:10px;background:#fff}.item small{display:block;color:#84766d;margin-top:4px}.item-actions{display:flex;gap:7px;flex-wrap:wrap}.item-actions button{padding:8px 10px;background:#eee4d9;color:#654a38}.item-actions .danger{background:#f5e2df;color:#943f34}.notice{padding:12px 15px;background:#e8eddf;color:#4d633f;border-radius:9px;margin-bottom:18px}.notice.bad{background:#f5e2df;color:#943f34}footer{padding:35px 0 10px;color:#98897e;font-size:.8rem}.empty{color:#92847a;padding:10px 0}@media(max-width:800px){.app{grid-template-columns:1fr}.sidebar{min-height:auto;padding:18px}.brand{padding:5px 8px 18px}.brand h2{font-size:1.5rem}.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.logout{margin-top:15px}.content{padding:24px 16px}.cards{grid-template-columns:1fr}.topbar{align-items:flex-start;gap:12px}.signed{font-size:.7rem}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.welcome{padding:25px}.login-card{padding:30px 24px}}
+
+.gallery-card{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:15px;align-items:center;padding:13px;border:1px solid #eadfd5;border-radius:12px;background:#fffdfa}
+.gallery-card img{width:112px;height:132px;object-fit:cover;border-radius:8px;background:#eee4d9}
+.gallery-card b{display:block;color:#392e28}
+.gallery-card small{display:block;color:#84766d;margin-top:5px;word-break:break-word}
+.gallery-card .item-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.gallery-card button{padding:9px 11px;background:#eee4d9;color:#654a38}
+.gallery-card button.danger{background:#f5e2df;color:#943f34}
+@media(max-width:650px){.gallery-card{grid-template-columns:78px minmax(0,1fr)}.gallery-card img{width:78px;height:100px}.gallery-card .item-actions{grid-column:1/-1;justify-content:flex-start}}
+
+
+.preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 24px}
+.preset{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:#fff;border:1px solid #e6dbcf;color:#392e28;text-align:left;padding:13px}
+.preset:hover,.preset.selected{border:2px solid #9b7862;padding:12px}
+.swatches{display:flex;width:100%;height:34px;border-radius:7px;overflow:hidden}.swatches i{flex:1}
+.color-control{display:flex;align-items:center;gap:10px;margin-top:5px}.color-control input{width:54px;height:40px;padding:3px;cursor:pointer}.color-control output{font-size:.8rem;color:#84766d;font-family:monospace}
+.theme-preview{padding:30px;border-radius:12px;background:#f4f0e9;color:#26231f;display:flex;flex-direction:column;gap:8px;border:1px solid #ded3c8}
+.theme-preview span{font-size:9px;letter-spacing:.18em}.theme-preview strong{font:30px 'Playfair Display',serif}.theme-preview small{font-size:12px}
+.theme-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){.preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -38,6 +59,7 @@
         <button class="nav-item" data-page="services">Parcerias e serviços</button>
         <button class="nav-item" data-page="packages">Pacotes</button>
         <button class="nav-item" data-page="contact">Contato</button>
+        <button class="nav-item" data-page="theme">Personalizar cores</button>
       </nav>
       <button id="logoutBtn" class="logout">Sair</button>
     </aside>
@@ -118,6 +140,33 @@
       <section id="page-contact" class="page hidden">
         <div class="panel"><h2>Contato para parcerias</h2><p class="muted">Esses dados são exibidos no mídia kit público quando preenchidos.</p><div id="contactSummary"></div><button id="editContact" class="secondary">Editar dados de contato</button></div>
       </section>
+
+      <section id="page-theme" class="page hidden">
+        <div class="panel">
+          <h2>Personalizar identidade visual</h2>
+          <p class="muted">Escolha uma combinação pronta ou personalize cada cor. Salve para guardar suas preferências.</p>
+          <div class="preset-grid">
+            <button type="button" class="preset" data-preset="bege"><span class="swatches"><i style="background:#f4f0e9"></i><i style="background:#26231f"></i><i style="background:#8c7661"></i></span><b>Bege e marrom</b></button>
+            <button type="button" class="preset" data-preset="rosa"><span class="swatches"><i style="background:#f7eaf0"></i><i style="background:#49323d"></i><i style="background:#b47791"></i></span><b>Rosa e vinho</b></button>
+            <button type="button" class="preset" data-preset="verde"><span class="swatches"><i style="background:#e9eee8"></i><i style="background:#263b31"></i><i style="background:#718a75"></i></span><b>Verde natural</b></button>
+            <button type="button" class="preset" data-preset="lilas"><span class="swatches"><i style="background:#f0edf7"></i><i style="background:#352b4a"></i><i style="background:#8876aa"></i></span><b>Lilás</b></button>
+            <button type="button" class="preset" data-preset="preto"><span class="swatches"><i style="background:#171717"></i><i style="background:#f5f2ed"></i><i style="background:#a78b63"></i></span><b>Preto elegante</b></button>
+            <button type="button" class="preset" data-preset="roxo"><span class="swatches"><i style="background:#f3effa"></i><i style="background:#302044"></i><i style="background:#8056b3"></i></span><b>Roxo</b></button>
+          </div>
+          <form id="themeForm" class="form-grid theme-form">
+            <label>Cor de fundo <span class="color-control"><input type="color" name="paper" value="#f4f0e9"><output>#F4F0E9</output></span></label>
+            <label>Cor dos textos <span class="color-control"><input type="color" name="ink" value="#26231f"><output>#26231F</output></span></label>
+            <label>Cor de destaque <span class="color-control"><input type="color" name="accent" value="#8c7661"><output>#8C7661</output></span></label>
+            <label>Cor das seções claras <span class="color-control"><input type="color" name="white" value="#fbfaf7"><output>#FBFAF7</output></span></label>
+            <label>Cor das seções alternadas <span class="color-control"><input type="color" name="cream" value="#e8e0d5"><output>#E8E0D5</output></span></label>
+            <label>Cor dos textos secundários <span class="color-control"><input type="color" name="muted" value="#777168"><output>#777168</output></span></label>
+            <div class="full theme-preview" id="themePreview"><span>PRÉVIA DA IDENTIDADE</span><strong>Nathalia Bernardes</strong><small>Conexões que viram experiências.</small></div>
+            <div class="full theme-actions"><button class="primary" type="submit">Salvar cores</button><button class="secondary" type="button" id="resetTheme">Voltar ao padrão</button></div>
+          </form>
+          <p class="muted">As cores salvas ficam no Supabase. Para que também apareçam no site público, será necessário atualizar o arquivo index.html do site com a leitura dessas configurações.</p>
+        </div>
+      </section>
+
       <footer>© Nathalia Bernardes · Painel administrativo</footer>
     </section>
   </div>
@@ -176,7 +225,7 @@
     document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
     $("page-"+page).classList.remove("hidden");
     document.querySelectorAll(".nav-item").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
-    $("pageTitle").textContent=({home:"Início",profile:"Meu perfil",gallery:"Galeria",metrics:"Métricas",services:"Parcerias e serviços",packages:"Pacotes",contact:"Contato"})[page];
+    $("pageTitle").textContent=({home:"Início",profile:"Meu perfil",gallery:"Galeria",metrics:"Métricas",services:"Parcerias e serviços",packages:"Pacotes",contact:"Contato",theme:"Personalizar cores"})[page];
   }
   async function loadProfile() {
     const {data,error}=await db.from("creator_profile").select("*").limit(1).maybeSingle();
@@ -212,14 +261,49 @@
     const root=$(target); root.innerHTML="";
     if(!data.length){root.innerHTML='<p class="empty">Nenhum item cadastrado.</p>';return data;}
     data.forEach(item=>{
+      if(kind==="gallery"){
+        const row=document.createElement("article");
+        row.className="gallery-card";
+        row.innerHTML=`
+          <img src="${esc(item.image_url||"")}" alt="${esc(item.title||"Foto da galeria")}" loading="lazy">
+          <div><b>${esc(item.title||"Foto sem título")}</b>
+            <small>${esc(item.category||"Sem categoria")} · ${item.active?"Visível no mídia kit":"Oculta no mídia kit"}</small>
+          </div>
+          <div class="item-actions">
+            <button type="button" data-replace="${item.id}">Trocar foto</button>
+            <button type="button" data-toggle="${item.id}">${item.active?"Ocultar":"Mostrar"}</button>
+            <button type="button" class="danger" data-delete="${item.id}">Excluir</button>
+            <input type="file" accept="image/*" hidden data-file="${item.id}">
+          </div>`;
+        row.querySelector("[data-toggle]").addEventListener("click",()=>toggleItem(table,item));
+        row.querySelector("[data-delete]").addEventListener("click",()=>deleteItem(table,item));
+        const picker=row.querySelector("[data-file]");
+        row.querySelector("[data-replace]").addEventListener("click",()=>picker.click());
+        picker.addEventListener("change",()=>replaceGalleryImage(item,picker.files[0]));
+        root.appendChild(row);
+        return;
+      }
       const row=document.createElement("div");row.className="item";
-      const label=kind==="gallery"?`${item.title} · ${item.category}`:item.name;
-      row.innerHTML=`<div><b>${esc(label||"Sem título")}</b><small>${esc(item.description||item.image_url||money(item.price))} · ${item.active?"Ativo":"Inativo"}</small></div><div class="item-actions"><button data-toggle="${item.id}">${item.active?"Desativar":"Ativar"}</button><button class="danger" data-delete="${item.id}">Excluir</button></div>`;
+      const label=`${item.name||"Sem título"}`;
+      row.innerHTML=`<div><b>${esc(label)}</b><small>${esc(item.description||money(item.price))} · ${item.active?"Ativo":"Inativo"}</small></div><div class="item-actions"><button data-toggle="${item.id}">${item.active?"Desativar":"Ativar"}</button><button class="danger" data-delete="${item.id}">Excluir</button></div>`;
       row.querySelector("[data-toggle]").addEventListener("click",()=>toggleItem(table,item));
       row.querySelector("[data-delete]").addEventListener("click",()=>deleteItem(table,item));
       root.appendChild(row);
     });
     return data;
+  }
+  async function replaceGalleryImage(item,file){
+    if(!file)return;
+    if(!file.type.startsWith("image/"))return notice("Selecione um arquivo de imagem.",true);
+    const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
+    const path=`galeria/${Date.now()}-${safe}`;
+    const up=await db.storage.from(BUCKET).upload(path,file,{upsert:false});
+    if(up.error)return notice(up.error.message,true);
+    const {data:{publicUrl}}=db.storage.from(BUCKET).getPublicUrl(path);
+    const {error}=await db.from("portfolio_items").update({image_url:publicUrl}).eq("id",item.id);
+    if(error)return notice(error.message,true);
+    notice("Foto substituída com sucesso.");
+    await loadAll();
   }
   function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   async function toggleItem(table,item){
@@ -255,25 +339,164 @@
   async function loadAll(){
     try{
       await loadProfile();
+      await loadTheme();
       await loadList("portfolio_items","galleryList","gallery");
       await loadList("partnership_services","servicesList","service");
       await loadList("partnership_packages","packagesList","package");
     }catch(e){notice(e.message||"Não foi possível carregar os dados.",true);}
   }
+
+  const THEME_DEFAULT={paper:"#f4f0e9",ink:"#26231f",accent:"#8c7661",white:"#fbfaf7",cream:"#e8e0d5",muted:"#777168"};
+  const THEME_PRESETS={
+    bege:THEME_DEFAULT,
+    rosa:{paper:"#f7eaf0",ink:"#49323d",accent:"#b47791",white:"#fff9fc",cream:"#efdce5",muted:"#806b76"},
+    verde:{paper:"#e9eee8",ink:"#263b31",accent:"#718a75",white:"#f8fbf7",cream:"#dce6dc",muted:"#68766a"},
+    lilas:{paper:"#f0edf7",ink:"#352b4a",accent:"#8876aa",white:"#fbf9ff",cream:"#e5def0",muted:"#746b83"},
+    preto:{paper:"#171717",ink:"#f5f2ed",accent:"#a78b63",white:"#242424",cream:"#302d29",muted:"#c2bbb1"},
+    roxo:{paper:"#f3effa",ink:"#302044",accent:"#8056b3",white:"#fcfaff",cream:"#e8def4",muted:"#756783"}
+  };
+  function applyThemeForm(t){
+    const form=$("themeForm");
+    Object.entries(THEME_DEFAULT).forEach(([key])=>{
+      const input=form.elements[key];if(input)input.value=t[key]||THEME_DEFAULT[key];
+      const out=form.querySelector(`input[name="${key}"]`)?.parentElement.querySelector("output");
+      if(out)out.textContent=(t[key]||THEME_DEFAULT[key]).toUpperCase();
+    });
+    const preview=$("themePreview");
+    preview.style.background=t.paper;preview.style.color=t.ink;
+    preview.style.borderColor=t.cream;
+    preview.querySelector("span").style.color=t.accent;
+    preview.querySelector("strong").style.color=t.ink;
+    preview.querySelector("small").style.color=t.muted;
+  }
+  async function loadTheme(){
+    const {data,error}=await db.from("site_theme").select("*").eq("id",1).maybeSingle();
+    if(error && !/site_theme/i.test(error.message))throw error;
+    const theme=data?{paper:data.paper,ink:data.ink,accent:data.accent,white:data.white,cream:data.cream,muted:data.muted}:THEME_DEFAULT;
+    applyThemeForm(theme);
+  }
+  $("themeForm").querySelectorAll('input[type="color"]').forEach(input=>input.addEventListener("input",()=>{
+    const t=formObject($("themeForm"));applyThemeForm(t);
+  }));
+  document.querySelectorAll("[data-preset]").forEach(btn=>btn.addEventListener("click",()=>{
+    document.querySelectorAll("[data-preset]").forEach(x=>x.classList.remove("selected"));
+    btn.classList.add("selected");applyThemeForm(THEME_PRESETS[btn.dataset.preset]);
+  }));
+  $("resetTheme").addEventListener("click",()=>applyThemeForm(THEME_DEFAULT));
+  $("themeForm").addEventListener("submit",async e=>{
+    e.preventDefault();const t=formObject(e.currentTarget);
+    const payload={id:1,...t,updated_at:new Date().toISOString()};
+    const {error}=await db.from("site_theme").upsert(payload,{onConflict:"id"});
+    if(error)return notice("Não foi possível salvar as cores. Confira se executou o SQL de configuração: "+error.message,true);
+    notice("Identidade visual salva no Supabase.");
+  });
+
   $("pdfHome").addEventListener("click",async()=>{
     if(!profile){notice("Cadastre o perfil antes de gerar o PDF.",true);return;}
-    const [{data:gallery},{data:services},{data:packages}]=await Promise.all([
-      db.from("portfolio_items").select("*").eq("active",true).order("sort_order"),
-      db.from("partnership_services").select("*").eq("active",true).order("sort_order"),
-      db.from("partnership_packages").select("*").eq("active",true).order("sort_order")
-    ]);
-    const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:"mm",format:"a4"});let y=22;
-    const line=(txt,size=11)=>{doc.setFontSize(size);const lines=doc.splitTextToSize(String(txt||""),170);if(y+lines.length*6>280){doc.addPage();y=20;}doc.text(lines,20,y);y+=lines.length*6+2;};
-    doc.setTextColor(80,59,45);line(profile.display_name||"Nathalia Bernardes",25);line(profile.location,11);line(profile.instagram,11);y+=4;line("SOBRE",10);line(profile.bio,11);y+=4;line("MÉTRICAS",10);line(`Seguidores: ${Number(profile.followers||0).toLocaleString("pt-BR")}  |  Publicações: ${Number(profile.publications||0).toLocaleString("pt-BR")}`,11);y+=4;
-    line("SERVIÇOS",10);(services||[]).forEach(s=>line(`${s.name} — ${s.description||""}${profile.show_prices?` — ${money(s.price)}`:" — Solicite um orçamento"}`,11));
-    line("PACOTES",10);(packages||[]).forEach(p=>line(`${p.name} — ${p.description||""}${profile.show_prices?` — ${money(p.price)}`:" — Solicite um orçamento"}`,11));
-    line("PORTFÓLIO",10);(gallery||[]).forEach(g=>line(`${g.title} · ${g.category}`,11));
-    y+=4;line(`Contato: ${profile.email||""} ${profile.whatsapp||""}`,10);doc.save("media-kit-nathalia-bernardes.pdf");
+    const btn=$("pdfHome");btn.disabled=true;btn.textContent="Preparando mídia kit...";
+    try{
+      const [{data:gallery,error:ge},{data:services,error:se},{data:packages,error:pe},{data:themeRow,error:te}]=await Promise.all([
+        db.from("portfolio_items").select("*").eq("active",true).order("sort_order",{ascending:true}),
+        db.from("partnership_services").select("*").eq("active",true).order("sort_order",{ascending:true}),
+        db.from("partnership_packages").select("*").eq("active",true).order("sort_order",{ascending:true}),
+        db.from("site_theme").select("*").eq("id",1).maybeSingle()
+      ]);
+      if(ge||se||pe||te)throw ge||se||pe||te;
+      const theme={
+        paper:themeRow?.paper||"#f4f0e9",
+        ink:themeRow?.ink||"#26231f",
+        accent:themeRow?.accent||"#8c7661",
+        white:themeRow?.white||"#fbfaf7",
+        cream:themeRow?.cream||"#e8e0d5",
+        muted:themeRow?.muted||"#777168"
+      };
+      const escHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      const safeColor=v=>/^#[0-9a-fA-F]{6}$/.test(String(v||""))?v:"#f4f0e9";
+      const moneyPdf=v=>(v===null||v===undefined||v==="")?"A combinar":Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+      const showPrices=!!profile.show_prices;
+      const galleryHtml=(gallery||[]).filter(g=>g.image_url).map(g=>`
+        <figure class="photo">
+          <img src="${escHtml(g.image_url)}" alt="${escHtml(g.title||"Foto do portfólio")}">
+          ${g.title?`<figcaption>${escHtml(g.title)}</figcaption>`:""}
+        </figure>`).join("");
+      const serviceHtml=(services||[]).map(x=>`
+        <article class="service"><div><h3>${escHtml(x.name)}</h3><p>${escHtml(x.description||"")}</p></div>
+        <strong>${showPrices?moneyPdf(x.price):"A combinar"}</strong></article>`).join("");
+      const packageHtml=(packages||[]).map(x=>`
+        <article class="service"><div><h3>${escHtml(x.name)}</h3><p>${escHtml(x.description||"")}</p></div>
+        <strong>${showPrices?moneyPdf(x.price):"A combinar"}</strong></article>`).join("");
+      const name=escHtml(profile.display_name||"Nathalia Bernardes");
+      const location=escHtml(profile.location||"Itumbiara e região");
+      const instagram=escHtml(String(profile.instagram||"@nathaliabernardes1").replace(/^@/,""));
+      const followerText=Number(profile.followers||17000).toLocaleString("pt-BR");
+      const postsText=Number(profile.publications||1185).toLocaleString("pt-BR");
+      const bio=escHtml(profile.bio||"Compartilho lifestyle, beleza, fitness e rotina de um jeito leve e verdadeiro. Acredito no poder de criar conexões reais entre pessoas e marcas.");
+      const contact=escHtml(profile.whatsapp||"5564993399111");
+      const colors=Object.fromEntries(Object.entries(theme).map(([k,v])=>[k,safeColor(v)]));
+      const win=window.open("","_blank");
+      if(!win)throw new Error("Permita pop-ups para gerar o PDF.");
+      win.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Media Kit | ${name}</title>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+        <style>
+        :root{--paper:${colors.paper};--ink:${colors.ink};--accent:${colors.accent};--white:${colors.white};--cream:${colors.cream};--muted:${colors.muted};--line:${colors.cream}}
+        *{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+        .wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+        .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+        .brand{font:20px 'Playfair Display',serif;letter-spacing:0;text-transform:none}
+        .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+        .cover{padding:14px 0 10px;min-height:0;display:flex;flex-direction:column;justify-content:center}
+        h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400}
+        h1{font-size:64px;line-height:1.02;letter-spacing:-.04em;margin:20px 0}
+        h1 em{color:var(--accent)}p{font-size:13px;line-height:1.9;color:var(--muted);max-width:650px}
+        .intro{background:var(--white);padding:12px 0}
+        .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}
+        h2{font-size:44px;line-height:1.08;margin:12px 0}
+        .section-head p{max-width:350px;font-size:12px}
+        .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:30px}
+        .stat{padding:22px 16px;border-right:1px solid var(--line)}.stat:last-child{border:0}
+        .stat strong{display:block;font:38px 'Playfair Display',serif}.stat span{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+        .portfolio{padding:12px 0;background:var(--cream)}
+        .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+        .photo{margin:0;padding:4px;background:var(--white);display:flex;flex-direction:column;justify-content:center;align-items:center;break-inside:avoid;min-height:0}
+        .photo img{display:block;width:100%;height:250px;object-fit:contain;object-position:center;background:var(--cream)}
+        .photo figcaption{width:100%;font-size:9px;color:var(--muted);padding:8px 2px 1px}
+        .services{padding:12px 0}.service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+        .service{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-top:1px solid var(--line);padding:18px 10px 18px 0;break-inside:avoid}
+        .service h3{font-size:22px;margin:0 0 7px}.service p{font-size:11px;margin:0}.service strong{white-space:nowrap;color:var(--accent);font-size:11px;padding-top:4px}
+        .contact{background:var(--ink);color:var(--paper);padding:12px 0}.contact .eyebrow{color:var(--accent)}.contact h2{max-width:700px}.contact p{color:var(--cream)}
+        .footer{padding:20px 0;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+        @page{size:A4;margin:8mm}
+        @media print{
+          html,body{margin:0!important;padding:0!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+          .wrap{width:100%;max-width:none}
+          .cover,.intro,.portfolio,.services,.contact{padding:10px 0!important;min-height:0!important;break-before:auto!important;break-after:auto!important;page-break-before:auto!important;page-break-after:auto!important}
+          .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5mm}
+          .photo{min-height:0;padding:1mm}
+          .photo img{height:38mm;max-height:38mm;object-fit:contain}
+          .service-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm;margin-top:7px}
+          .service{padding:5px 5px 5px 0}
+          h1{font-size:36px;margin:7px 0}
+          h2{font-size:25px;margin:5px 0}
+          p{margin:4px 0}
+          .footer{padding:7px 0}
+        }
+        </style></head><body>
+        <header class="wrap topbar"><span class="brand">${name}</span><span>Influencer · UGC</span></header>
+        <main>
+          <section class="wrap cover"><div class="eyebrow">INFLUENCER · UGC CREATOR · ${location}</div><h1>Conexões<br>que viram<br><em>experiências.</em></h1><p>${bio}</p></section>
+          <section class="intro"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Um pouco sobre mim</div><h2>Presença, propósito<br>e autenticidade.</h2></div><p>Conteúdo que aproxima marcas do dia a dia das pessoas, com criatividade, cuidado e uma linguagem natural.</p></div>
+          <div class="stats"><div class="stat"><strong>${followerText}</strong><span>Seguidores no Instagram</span></div><div class="stat"><strong>${postsText}</strong><span>Publicações</span></div><div class="stat"><strong>UGC</strong><span>Criação de conteúdo</span></div></div></div></section>
+          <section class="portfolio"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Registros & projetos</div><h2>Um pouco do<br>meu universo.</h2></div><p>Uma seleção de imagens que traduzem meu estilo, minha rotina e a forma como conto histórias em conteúdo.</p></div><div class="gallery">${galleryHtml||"<p>As fotos do portfólio serão exibidas aqui quando forem adicionadas à galeria.</p>"}</div></div></section>
+          <section class="wrap services"><div class="eyebrow">Como podemos criar juntos</div><h2>Conteúdo que conecta<br>marcas e pessoas.</h2><div class="service-list">${serviceHtml||"<p>Serviços sob consulta.</p>"}</div>
+          ${packageHtml?`<div class="eyebrow" style="margin-top:38px">Pacotes de parceria</div><div class="service-list">${packageHtml}</div>`:""}</section>
+          <section class="contact"><div class="wrap"><div class="eyebrow">Vamos criar algo especial?</div><h2>Sua marca pode fazer parte dessa história.</h2><p>Instagram: @${instagram}<br>WhatsApp: ${contact}<br>${escHtml(profile.email||"")}</p></div></section>
+        </main><footer class="wrap footer"><span>© 2026 ${name}</span><span>Influencer · UGC Creator · ${location}</span><span>@${instagram}</span></footer>
+        <script>window.addEventListener("load",()=>{const imgs=[...document.images];Promise.all(imgs.map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r}))).then(()=>setTimeout(()=>window.print(),500));});<\/script>
+        </body></html>`);
+      win.document.close();
+      notice("Media Kit preparado com a galeria em uma única seção. Escolha Salvar como PDF.");
+    }catch(err){notice(err.message||"Não foi possível gerar o PDF.",true);}
+    finally{btn.disabled=false;btn.textContent="Gerar mídia kit em PDF";}
   });
   requireUser();
 })();
