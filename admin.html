@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Painel | Nathalia Bernardes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+*{box-sizing:border-box}body{margin:0;background:#f5f0e9;color:#392e28;font-family:"DM Sans",sans-serif}h1,h2{font-family:"Playfair Display",serif;font-weight:600;margin:0 0 12px}h1{font-size:clamp(2rem,4vw,3rem)}h2{font-size:1.55rem}em{color:#9b7862;font-weight:500}.eyebrow{font-size:.68rem;letter-spacing:.2em;font-weight:700;color:#9b7862}.muted{color:#84766d;line-height:1.65}.hidden{display:none!important}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#eee4d8,#faf7f2)}.login-card{width:min(100%,430px);padding:42px;background:#fffdfa;border:1px solid #e6dbcf;border-radius:20px;box-shadow:0 20px 60px #5b44351a}.login-card h1{font-size:3rem;margin:18px 0}.login-card form{display:grid;gap:16px;margin-top:28px}label{display:grid;gap:7px;font-size:.85rem;font-weight:600}input,textarea,select{width:100%;padding:12px 13px;border:1px solid #ded3c8;border-radius:9px;background:#fffdfa;color:#392e28;font:inherit}input:focus,textarea:focus,select:focus{outline:2px solid #c7a990;border-color:transparent}button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:12px 17px}.primary{background:#765743;color:white;font-weight:700}.primary:hover{background:#5d4332}.secondary{background:#eee4d9;color:#654a38;font-weight:700}.error{color:#a33;font-size:.85rem;min-height:1em}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:#3d3029;color:#f9f4ed;padding:30px 20px;display:flex;flex-direction:column;min-height:100vh}.sidebar .eyebrow{color:#c6a88f}.brand{padding:8px 12px 38px}.brand h2{font-size:1.8rem}.sidebar nav{display:grid;gap:7px}.nav-item,.logout{background:transparent;color:#e8ddd3;text-align:left;padding:12px;border-radius:8px}.nav-item:hover,.nav-item.active{background:#5a4538;color:white}.logout{margin-top:auto;border:1px solid #756154;text-align:center}.content{padding:38px clamp(20px,5vw,70px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e1d6ca;padding-bottom:22px;margin-bottom:28px}.topbar h1{font-size:2.3rem}.signed{font-size:.8rem;color:#6d8062;background:#e8eddf;padding:8px 12px;border-radius:30px}.welcome{padding:38px;background:#e9ded1;border-radius:18px;margin-bottom:22px}.welcome h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.15;margin:15px 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0 28px}.stat,.panel{background:#fffdfa;border:1px solid #e6dbcf;border-radius:14px;padding:22px}.stat span{display:block;color:#84766d;font-size:.85rem}.stat strong{display:block;font-family:"Playfair Display",serif;font-size:2rem;margin-top:9px}.panel{margin-bottom:20px}.panel h2{margin-bottom:20px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.full{grid-column:1/-1}.check{display:flex;align-items:center;gap:10px}.check input{width:auto}.item-list{display:grid;gap:10px}.item{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px;border:1px solid #eadfd5;border-radius:10px;background:#fff}.item small{display:block;color:#84766d;margin-top:4px}.item-actions{display:flex;gap:7px;flex-wrap:wrap}.item-actions button{padding:8px 10px;background:#eee4d9;color:#654a38}.item-actions .danger{background:#f5e2df;color:#943f34}.notice{padding:12px 15px;background:#e8eddf;color:#4d633f;border-radius:9px;margin-bottom:18px}.notice.bad{background:#f5e2df;color:#943f34}footer{padding:35px 0 10px;color:#98897e;font-size:.8rem}.empty{color:#92847a;padding:10px 0}@media(max-width:800px){.app{grid-template-columns:1fr}.sidebar{min-height:auto;padding:18px}.brand{padding:5px 8px 18px}.brand h2{font-size:1.5rem}.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.logout{margin-top:15px}.content{padding:24px 16px}.cards{grid-template-columns:1fr}.topbar{align-items:flex-start;gap:12px}.signed{font-size:.7rem}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.welcome{padding:25px}.login-card{padding:30px 24px}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <main id="loginView" class="login-wrap">
+    <section class="login-card">
+      <p class="eyebrow">ÁREA EXCLUSIVA</p>
+      <h1>Nathalia<br><em>Bernardes</em></h1>
+      <p class="muted">Acesse seu painel de mídia kit.</p>
+      <form id="loginForm">
+        <label>E-mail<input id="email" type="email" autocomplete="username" required value="nathalia-9889@live.com"></label>
+        <label>Senha<input id="password" type="password" autocomplete="current-password" required placeholder="Sua senha"></label>
+        <button class="primary" type="submit">Entrar no painel</button>
+        <p id="loginError" class="error" role="alert"></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="eyebrow">MEDIA KIT</span><h2>Nathalia<br><em>Bernardes</em></h2></div>
+      <nav id="nav">
+        <button class="nav-item active" data-page="home">Início</button>
+        <button class="nav-item" data-page="profile">Meu perfil</button>
+        <button class="nav-item" data-page="gallery">Galeria</button>
+        <button class="nav-item" data-page="metrics">Métricas</button>
+        <button class="nav-item" data-page="services">Parcerias e serviços</button>
+        <button class="nav-item" data-page="packages">Pacotes</button>
+        <button class="nav-item" data-page="contact">Contato</button>
+      </nav>
+      <button id="logoutBtn" class="logout">Sair</button>
+    </aside>
+    <section class="content">
+      <header class="topbar"><div><p class="eyebrow">PAINEL DE CONTROLE</p><h1 id="pageTitle">Início</h1></div><span class="signed">Conta autorizada</span></header>
+      <div id="notice" class="notice hidden"></div>
+      <section id="page-home" class="page">
+        <div class="welcome"><p class="eyebrow">SEU ESPAÇO DIGITAL</p><h2>Seu conteúdo, sua presença,<br><em>suas oportunidades.</em></h2><p class="muted">Atualize seus dados e mantenha seu mídia kit sempre pronto para novas parcerias.</p></div>
+        <div class="cards">
+          <article class="stat"><span>Seguidores</span><strong id="homeFollowers">—</strong></article>
+          <article class="stat"><span>Publicações</span><strong id="homePosts">—</strong></article>
+          <article class="stat"><span>Itens na galeria</span><strong id="homeGallery">—</strong></article>
+        </div>
+        <button id="pdfHome" class="primary">Gerar mídia kit em PDF</button>
+      </section>
+
+      <section id="page-profile" class="page hidden">
+        <div class="panel"><h2>Informações do perfil</h2>
+          <form id="profileForm" class="form-grid">
+            <label>Nome de exibição<input name="display_name" required></label>
+            <label>Localização<input name="location"></label>
+            <label>Instagram<input name="instagram"></label>
+            <label>Link do Instagram<input name="instagram_url" type="url"></label>
+            <label>WhatsApp<input name="whatsapp"></label>
+            <label>E-mail de contato<input name="email" type="email"></label>
+            <label>Seguidores<input name="followers" type="number" min="0"></label>
+            <label>Publicações<input name="publications" type="number" min="0"></label>
+            <label class="check"><input name="show_prices" type="checkbox"> Mostrar preços no PDF</label>
+            <label class="full">Biografia<textarea name="bio" rows="5"></textarea></label>
+            <div class="full"><button class="primary">Salvar perfil</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="page-gallery" class="page hidden">
+        <div class="panel"><h2>Adicionar conteúdo à galeria</h2>
+          <form id="galleryForm" class="form-grid">
+            <label>Título<input name="title" required></label>
+            <label>Categoria<select name="category"><option>Reels</option><option>Stories</option><option>Feed</option><option>UGC</option></select></label>
+            <label class="full">Imagem<input name="image" type="file" accept="image/*"></label>
+            <label class="check"><input name="active" type="checkbox" checked> Publicar no mídia kit</label>
+            <div class="full"><button class="primary">Adicionar à galeria</button></div>
+          </form>
+        </div>
+        <div class="panel"><h2>Conteúdos cadastrados</h2><div id="galleryList" class="item-list"></div></div>
+      </section>
+
+      <section id="page-metrics" class="page hidden">
+        <div class="panel"><h2>Métricas do perfil</h2><p class="muted">Atualize os números informados pela plataforma. O painel não inventa dados de alcance ou engajamento.</p><div id="metricsSummary"></div><button id="editMetrics" class="secondary">Editar métricas no perfil</button></div>
+      </section>
+
+      <section id="page-services" class="page hidden">
+        <div class="panel"><h2>Novo serviço</h2>
+          <form id="serviceForm" class="form-grid">
+            <label>Nome<input name="name" required placeholder="Ex.: Reels"></label>
+            <label>Preço (R$)<input name="price" type="number" min="0" step="0.01"></label>
+            <label class="full">Descrição<textarea name="description" rows="3"></textarea></label>
+            <label class="check"><input name="active" type="checkbox" checked> Ativo no mídia kit</label>
+            <div class="full"><button class="primary">Salvar serviço</button></div>
+          </form>
+        </div>
+        <div class="panel"><h2>Serviços cadastrados</h2><div id="servicesList" class="item-list"></div></div>
+      </section>
+
+      <section id="page-packages" class="page hidden">
+        <div class="panel"><h2>Novo pacote</h2>
+          <form id="packageForm" class="form-grid">
+            <label>Nome<input name="name" required></label>
+            <label>Preço (R$)<input name="price" type="number" min="0" step="0.01"></label>
+            <label class="full">Descrição<textarea name="description" rows="3"></textarea></label>
+            <label class="check"><input name="active" type="checkbox" checked> Ativo no mídia kit</label>
+            <div class="full"><button class="primary">Salvar pacote</button></div>
+          </form>
+        </div>
+        <div class="panel"><h2>Pacotes cadastrados</h2><div id="packagesList" class="item-list"></div></div>
+      </section>
+
+      <section id="page-contact" class="page hidden">
+        <div class="panel"><h2>Contato para parcerias</h2><p class="muted">Esses dados são exibidos no mídia kit público quando preenchidos.</p><div id="contactSummary"></div><button id="editContact" class="secondary">Editar dados de contato</button></div>
+      </section>
+      <footer>© Nathalia Bernardes · Painel administrativo</footer>
+    </section>
+  </div>
+  <script>
+(() => {
+  const SUPABASE_URL = "https://pegefygtpthbmypuvuze.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_Mul7PhZB_UKDJU-HROS8cQ_zeFwovoK";
+  const ALLOWED_EMAIL = "nathalia-9889@live.com";
+  const BUCKET = "midia-kit-public";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const $ = (id) => document.getElementById(id);
+  let profile = null;
+
+  function notice(message, bad=false) {
+    const el=$("notice"); el.textContent=message; el.classList.remove("hidden","bad");
+    if(bad) el.classList.add("bad");
+    window.scrollTo({top:0,behavior:"smooth"});
+    setTimeout(()=>el.classList.add("hidden"),5000);
+  }
+  function money(value) {
+    if(value===null || value===undefined || value==="") return "Sob consulta";
+    return Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+  }
+  function formObject(form) {
+    const data=Object.fromEntries(new FormData(form).entries());
+    form.querySelectorAll('input[type="checkbox"]').forEach(x=>data[x.name]=x.checked);
+    return data;
+  }
+  async function requireUser() {
+    const {data:{session}}=await db.auth.getSession();
+    if(!session) return showLogin();
+    if((session.user.email||"").toLowerCase()!==ALLOWED_EMAIL) {
+      await db.auth.signOut(); return showLogin("Esta conta não tem autorização para acessar o painel.");
+    }
+    $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden");
+    await loadAll();
+  }
+  function showLogin(error="") {
+    $("appView").classList.add("hidden"); $("loginView").classList.remove("hidden");
+    $("loginError").textContent=error;
+  }
+  $("loginForm").addEventListener("submit",async e=>{
+    e.preventDefault(); $("loginError").textContent="";
+    const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+    if(error) return $("loginError").textContent=error.message;
+    await requireUser();
+  });
+  $("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();showLogin();});
+  db.auth.onAuthStateChange((_event,session)=>{
+    if(!session) showLogin();
+    else if((session.user.email||"").toLowerCase()!==ALLOWED_EMAIL) { db.auth.signOut(); showLogin("Conta sem autorização."); }
+  });
+
+  document.querySelectorAll(".nav-item").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
+  function showPage(page) {
+    document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+    $("page-"+page).classList.remove("hidden");
+    document.querySelectorAll(".nav-item").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
+    $("pageTitle").textContent=({home:"Início",profile:"Meu perfil",gallery:"Galeria",metrics:"Métricas",services:"Parcerias e serviços",packages:"Pacotes",contact:"Contato"})[page];
+  }
+  async function loadProfile() {
+    const {data,error}=await db.from("creator_profile").select("*").limit(1).maybeSingle();
+    if(error) throw error;
+    profile=data;
+    if(data) {
+      const f=$("profileForm");
+      Object.entries(data).forEach(([k,v])=>{const el=f.elements[k];if(el){if(el.type==="checkbox")el.checked=!!v;else el.value=v??"";}});
+      $("homeFollowers").textContent=Number(data.followers||0).toLocaleString("pt-BR");
+      $("homePosts").textContent=Number(data.publications||0).toLocaleString("pt-BR");
+      $("metricsSummary").innerHTML=`<p><b>Seguidores:</b> ${Number(data.followers||0).toLocaleString("pt-BR")}</p><p><b>Publicações:</b> ${Number(data.publications||0).toLocaleString("pt-BR")}</p>`;
+      $("contactSummary").innerHTML=`<p><b>E-mail:</b> ${esc(data.email||"Não informado")}</p><p><b>WhatsApp:</b> ${esc(data.whatsapp||"Não informado")}</p><p><b>Instagram:</b> ${esc(data.instagram||"Não informado")}</p>`;
+    }
+  }
+  async function saveProfile(e) {
+    e.preventDefault();
+    const d=formObject(e.currentTarget); delete d.image;
+    d.followers=Number(d.followers||0); d.publications=Number(d.publications||0);
+    const result=profile
+      ? await db.from("creator_profile").update({...d,updated_at:new Date().toISOString()}).eq("id",profile.id)
+      : await db.from("creator_profile").insert(d);
+    if(result.error) return notice(result.error.message,true);
+    notice("Perfil salvo com sucesso."); await loadProfile();
+  }
+  $("profileForm").addEventListener("submit",saveProfile);
+  $("editMetrics").addEventListener("click",()=>showPage("profile"));
+  $("editContact").addEventListener("click",()=>showPage("profile"));
+
+  async function loadList(table,target,kind) {
+    const {data,error}=await db.from(table).select("*").order("sort_order",{ascending:true});
+    if(error) throw error;
+    if(kind==="gallery") $("homeGallery").textContent=data.length;
+    const root=$(target); root.innerHTML="";
+    if(!data.length){root.innerHTML='<p class="empty">Nenhum item cadastrado.</p>';return data;}
+    data.forEach(item=>{
+      const row=document.createElement("div");row.className="item";
+      const label=kind==="gallery"?`${item.title} · ${item.category}`:item.name;
+      row.innerHTML=`<div><b>${esc(label||"Sem título")}</b><small>${esc(item.description||item.image_url||money(item.price))} · ${item.active?"Ativo":"Inativo"}</small></div><div class="item-actions"><button data-toggle="${item.id}">${item.active?"Desativar":"Ativar"}</button><button class="danger" data-delete="${item.id}">Excluir</button></div>`;
+      row.querySelector("[data-toggle]").addEventListener("click",()=>toggleItem(table,item));
+      row.querySelector("[data-delete]").addEventListener("click",()=>deleteItem(table,item));
+      root.appendChild(row);
+    });
+    return data;
+  }
+  function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  async function toggleItem(table,item){
+    const {error}=await db.from(table).update({active:!item.active}).eq("id",item.id);
+    if(error) return notice(error.message,true); notice("Status atualizado."); await loadAll();
+  }
+  async function deleteItem(table,item){
+    if(!confirm("Deseja excluir este item?"))return;
+    const {error}=await db.from(table).delete().eq("id",item.id);
+    if(error)return notice(error.message,true);notice("Item excluído.");await loadAll();
+  }
+  $("galleryForm").addEventListener("submit",async e=>{
+    e.preventDefault();const f=e.currentTarget,d=formObject(f),file=f.elements.image.files[0];
+    if(!file)return notice("Escolha uma imagem para enviar.",true);
+    const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"-"),path=`galeria/${Date.now()}-${safe}`;
+    const up=await db.storage.from(BUCKET).upload(path,file,{upsert:false});
+    if(up.error)return notice(up.error.message,true);
+    const {data:{publicUrl}}=db.storage.from(BUCKET).getPublicUrl(path);
+    const {error}=await db.from("portfolio_items").insert({title:d.title,category:d.category,image_url:publicUrl,active:!!d.active,sort_order:0});
+    if(error)return notice(error.message,true);
+    f.reset();notice("Imagem adicionada à galeria.");await loadAll();
+  });
+  async function saveSimple(e,table) {
+    e.preventDefault();const d=formObject(e.currentTarget);
+    d.price=d.price===""?null:Number(d.price);d.active=!!d.active;d.sort_order=0;
+    const {error}=await db.from(table).insert(d);
+    if(error)return notice(error.message,true);
+    e.currentTarget.reset();notice("Cadastro salvo.");await loadAll();
+  }
+  $("serviceForm").addEventListener("submit",e=>saveSimple(e,"partnership_services"));
+  $("packageForm").addEventListener("submit",e=>saveSimple(e,"partnership_packages"));
+
+  async function loadAll(){
+    try{
+      await loadProfile();
+      await loadList("portfolio_items","galleryList","gallery");
+      await loadList("partnership_services","servicesList","service");
+      await loadList("partnership_packages","packagesList","package");
+    }catch(e){notice(e.message||"Não foi possível carregar os dados.",true);}
+  }
+  $("pdfHome").addEventListener("click",async()=>{
+    if(!profile){notice("Cadastre o perfil antes de gerar o PDF.",true);return;}
+    const [{data:gallery},{data:services},{data:packages}]=await Promise.all([
+      db.from("portfolio_items").select("*").eq("active",true).order("sort_order"),
+      db.from("partnership_services").select("*").eq("active",true).order("sort_order"),
+      db.from("partnership_packages").select("*").eq("active",true).order("sort_order")
+    ]);
+    const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:"mm",format:"a4"});let y=22;
+    const line=(txt,size=11)=>{doc.setFontSize(size);const lines=doc.splitTextToSize(String(txt||""),170);if(y+lines.length*6>280){doc.addPage();y=20;}doc.text(lines,20,y);y+=lines.length*6+2;};
+    doc.setTextColor(80,59,45);line(profile.display_name||"Nathalia Bernardes",25);line(profile.location,11);line(profile.instagram,11);y+=4;line("SOBRE",10);line(profile.bio,11);y+=4;line("MÉTRICAS",10);line(`Seguidores: ${Number(profile.followers||0).toLocaleString("pt-BR")}  |  Publicações: ${Number(profile.publications||0).toLocaleString("pt-BR")}`,11);y+=4;
+    line("SERVIÇOS",10);(services||[]).forEach(s=>line(`${s.name} — ${s.description||""}${profile.show_prices?` — ${money(s.price)}`:" — Solicite um orçamento"}`,11));
+    line("PACOTES",10);(packages||[]).forEach(p=>line(`${p.name} — ${p.description||""}${profile.show_prices?` — ${money(p.price)}`:" — Solicite um orçamento"}`,11));
+    line("PORTFÓLIO",10);(gallery||[]).forEach(g=>line(`${g.title} · ${g.category}`,11));
+    y+=4;line(`Contato: ${profile.email||""} ${profile.whatsapp||""}`,10);doc.save("media-kit-nathalia-bernardes.pdf");
+  });
+  requireUser();
+})();
+  </script>
+</body>
+</html>
